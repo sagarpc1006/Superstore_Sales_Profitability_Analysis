@@ -152,3 +152,33 @@ ORDER BY Year, Discount_Bracket;
 1. **Cap Binders Discounting at 30%–40%:** Binders sold at 70%–80% discounts yield margins of -116%. Lowering or eliminating discounts above 40% will instantly stop bleed.
 2. **Review Central Region & State-Level Pricing:** Investigate and revise automatic promotion rules in Texas (80% off) and Illinois (80% off).
 3. **Restructure Freight & Express Shipping:** Re-evaluate First Class pricing so shipping subsidies are not applied on heavily discounted low-margin products.
+
+---
+
+## 📊 Completed Business Problem Analyses (`2_Data_Analysis_year_wise.ipynb`)
+
+### 1. Sub-Category Defect Analysis (Tables, Bookcases & Supplies)
+* **Tables (-$17,725 total):** Negative profit every year (2014–2017). Even 1%–20% discounts turn Tables unprofitable (-0.67% margin), while 40%+ discounts (122 orders) caused **-$27,295.90** in losses (-42.14% margin). East region alone lost **-$11,025.38** (37.4% avg discount).
+* **Bookcases (Profitable only in 2016: +$212.47):** 2016 had the lowest average discount (19.0%). In 2014, 2015, and 2017, 40%+ discount orders (-83.44% margin, -$8,150.75) pulled Bookcases into the red.
+* **Supplies (Profitable only in 2014: +$490.06):** Razor-thin base margin (5.44% at 0% discount) means any 1%–20% discount flips Supplies to **-19.24% margin (-$2,907.49)**.
+
+### 2. Monthly + Yearly Sales vs. Profit Anomalies
+* **October Dip Every Year:** Order volume drops sharply every October after the September Q3-end surge (e.g., 2014: 268 → 159 orders; 2017: 459 → 298).
+* **March 2014 (0.90% margin):** Heavy losses in **Tables (-$1,380)** and **Machines (-$1,255)** wiped out profit.
+* **March & November 2016:** March (6.98% margin) had the highest avg discount (19.1%); November (5.05% margin) was dragged down by **Machines (-$5,221)**.
+* **November 2017 & Aug–Dec 2017:** Sales surged from $63.1K (Aug) to $118.4K (Nov), but profit stayed flat ($9.0K → $9.7K, margin falling from 14.32% to 8.18%) due to **Machines (-$4,496)**, **Tables (-$1,176)**, and **Binders (-$973)**.
+
+### 3. Region-Wise Sales vs. Profit (Central & South)
+* **Central (7.92% margin on $501.2K sales):** Highest average discount (**24.0%**, more than double West's 10.9%), driven by 70%–80% discounts in Texas and Illinois.
+* **South (Most Volatile Region):** Margin swung from **11.44% (2014)** → **11.66% (2015)** → **18.91% (2016)** → **7.20% (2017)** due to its smaller revenue base ($391.7K) magnifying large high-discount orders.
+
+### 4. Segment-Wise Sales vs. Profit (Consumer & Corporate)
+* **Consumer (11.55% margin on $1.16M sales):** Generates 50.6% of total revenue but has the lowest margin due to a **15.8% average discount** and high volume in discounted Furniture/Binders.
+* **Corporate (15.0% in 2016 → 11.1% in 2017):** **Technology** profit in Corporate collapsed from **25.24% ($19,088)** in 2016 to **11.05% ($9,787)** in 2017, while Furniture fell from 4.10% to 1.79%.
+
+### 5. State-Wise Profit Analysis (Top 4 Loss-Making States)
+All 4 states posted **negative profit in every year (2014–2017)** due to **32.5%–39.0% average discounts**:
+* **Texas (-$25,729 | 37.0% avg discount):** Binders (-$14,705) & Appliances (-$6,147).
+* **Ohio (-$16,971 | 32.5% avg discount):** Machines (-$11,771), Phones (-$2,779) & Tables (-$2,715).
+* **Pennsylvania (-$15,560 | 32.9% avg discount):** Binders (-$4,571), Phones (-$3,607) & Bookcases (-$2,897).
+* **Illinois (-$12,608 | 39.0% avg discount):** Binders (-$7,204) & Tables (-$4,310).
