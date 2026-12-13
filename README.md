@@ -1,6 +1,19 @@
 # 📊 Superstore Sales & Profitability Analysis (2014–2017)
 
-An end-to-end exploratory data analysis (EDA) and root-cause profitability investigation of the **Superstore** retail dataset (`9,994` order lines across `22` features from **2014 to 2017**). This project uncovers why top-line revenue growth repeatedly failed to translate into bottom-line profit across specific years, months, categories, sub-categories, regions, segments, and states.
+An end-to-end ETL, SQL/Python exploratory data analysis (EDA), Databricks serving, and Power BI dashboarding project on the **Superstore** retail dataset (`9,994` order lines across `22` features from **2014 to 2017**). This project uncovers why top-line revenue growth repeatedly failed to translate into bottom-line profit across specific years, months, categories, sub-categories, regions, segments, and states.
+
+---
+
+## 🏗️ End-to-End ETL & Analytics Architecture
+
+![End-to-End ETL & Analytics Architecture](images/etl_architecture.jpg)
+
+1. **Extract:** Ingest raw Superstore retail orders data (`Dataset.csv`, 2014–2017).
+2. **Transform:** Clean, standardize, parse dates (`Order Date`), and engineer features (`Year`, `Month`) using **Python & Pandas** (`1_Data_Cleaning_overall.ipynb`), producing `Cleaned_dataset.csv` (`9,994 rows × 22 columns`).
+3. **Analyze:** Perform Exploratory Data Analysis (EDA), sales & profit analysis, and year-wise root-cause analysis using **SQLite / SQL (`ipython-sql`)** (`2_Data_Analysis_year_wise.ipynb`).
+4. **Load & Serve:** Load the cleaned dataset into **Databricks Tables (Storage)** and query it via a **Databricks SQL Warehouse (Compute)** for fast analytics.
+5. **Connect:** Connect **Power BI** to the Databricks SQL Warehouse via SQL connection.
+6. **Visualize:** Build an interactive **Power BI Dashboard** (`Superstore_Sales_Dashboard.pbix`) covering sales, profit, margin, regional, and category insights.
 
 ---
 
@@ -12,6 +25,11 @@ Superstore_Sales_Profitability_Analysis/
 ├── 2_Data_Analysis_year_wise.ipynb    # Year-wise deep dive & root-cause business problem analysis
 ├── Dataset.csv                        # Raw Superstore dataset
 ├── Cleaned_dataset.csv                # Cleaned dataset (9,994 rows × 22 columns)
+├── Superstore_Sales_Dashboard.pbix    # Interactive Power BI dashboard
+├── images/                            # Architecture, dashboard & analysis summary visuals
+│   ├── etl_architecture.jpg
+│   ├── powerbi_dashboard.jpg
+│   └── analysis_summary.jpg
 ├── requirements.txt                   # Python dependencies
 └── README.md                          # Project documentation & key findings
 ```
@@ -20,12 +38,44 @@ Superstore_Sales_Profitability_Analysis/
 
 ## 🛠️ Tech Stack & Setup
 
-* **Language:** Python 3
-* **Libraries:** `pandas`, `numpy`, `matplotlib`, `seaborn`, `ipython-sql` (`%%sql` / SQLite)
+* **Language & Libraries:** Python 3, `pandas`, `numpy`, `matplotlib`, `seaborn`, `ipython-sql` (`%%sql` / SQLite)
+* **Data Platform & BI:** Databricks (Tables & SQL Warehouse), Power BI (`Superstore_Sales_Dashboard.pbix`)
 
 ```bash
 pip install -r requirements.txt
 ```
+
+---
+
+## 📈 Interactive Power BI Dashboard (`Superstore_Sales_Dashboard.pbix`)
+
+![Superstore Sales Dashboard](images/powerbi_dashboard.jpg)
+
+* **KPI Cards:** Total Sales (**$2.30M**) and Total Profit (**$286.40K**).
+* **Interactive Slicers:** Filter dynamically by **Year** (`2014`–`2017`) and **Month**.
+* **Visual Breakdowns:**
+  * **Sum of Profit by Sub-Category:** Led by Copiers (`56K`), Phones (`45K`), and Paper (`34K`).
+  * **Sum of Sales by Region:** West (`$725.46K`, `31.58%`), East (`$678.78K`, `29.55%`), Central (`$501.24K`, `21.82%`), and South (`$391.72K`, `17.05%`).
+  * **Sum of Sales & Profit by Year:** Steady revenue growth from `$0.48M` (2014) to `$0.73M` (2017) alongside profit growing from `$0.05M` to `$0.09M`.
+  * **Sum of Sales & Profit by Segment:** Consumer (`$1.16M` sales / `$0.13M` profit), Corporate (`$0.71M` / `$0.09M`), and Home Office (`$0.43M` / `$0.06M`).
+  * **Sum of Sales & Profit by Ship Mode:** Standard Class (`$1.36M` / `$0.16M`), Second Class (`$0.46M` / `$0.06M`), First Class (`$0.35M` / `$0.05M`), and Same Day (`$0.13M`).
+
+---
+
+## 🗺️ Overall & Year-Wise Analysis Summary
+
+![Overall and Year-Wise Analysis Summary](images/analysis_summary.jpg)
+
+* **Overall Portfolio Totals (2014–2017):** **$2.30M** (`22.9 lakh`) Sales | **$286.4K** (`2.8 lakh`) Profit | **12.46%** Overall Profit Margin (**12.42%** Avg Margin) | **37,873** Total Quantity | **9,994** Entries.
+* **Consistently High-Margin Sub-Categories (All 4 Years):** **Labels**, **Papers**, **Envelopes**, **Copiers**, and **Fasteners**.
+* **10 States with Overall Negative Profit:** Texas (`-$25,729`), Ohio (`-$16,971`), Pennsylvania (`-$15,560`), Illinois (`-$12,608`), North Carolina (`-$7,491`), Colorado (`-$6,528`), Tennessee (`-$5,342`), Arizona (`-$3,428`), Florida (`-$3,399`), and Oregon (`-$1,190`).
+
+| Year | Total Sales | Total Profit | Profit Margin | Avg Discount | Units Sold | Orders (Rows) | Negative-Profit Sub-Categories |
+|---|---|---|---|---|---|---|---|
+| **2014** | ~$480K | ~$49K | 10.23% | 15% | 7,581 | 1,993 | Bookcases, Tables |
+| **2015** | ~$470K | ~$61K | 13.00% | 15% | 7,979 | 2,102 | Bookcases, Tables, Supplies |
+| **2016** | ~$600K | ~$81K | 13.42% | 15% | 9,837 | 2,587 | Tables, Supplies |
+| **2017** | ~$730K | ~$93K | 12.93% | 15% | 12,476 | 3,312 | Bookcases, Tables, Machines, Supplies |
 
 ---
 
